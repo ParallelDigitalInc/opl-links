@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPL prototype links</title>
+<meta name="claude:search" content="A clean black and white index of the live GitHub Pages prototypes made for the OPL MSME Hub engagement. Each prototype is listed by module with its version, the date it was shared and an Open link, and a search box filters the list. Works like a release log or a link directory for design prototypes.">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: crisp and light, a well-kept index you open ten times a day
+   IDEA: a printed release log, module by module, newest first
+   PICTURE: the list itself, with bold dates down the left and version tags
+   COLOUR and TYPE: pure black and white, one hairline grey; Google Sans Text
+   LAYOUT: title and search on top, module jump links, ruled rows below */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#ececec,#222);--soft:light-dark(#f6f6f6,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Google Sans Text","Google Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(40px,7vw,88px) 0 24px}
+h1{font-family:"Google Sans","Google Sans Text",sans-serif;font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:500;letter-spacing:-.02em;margin:0 0 14px}
+.lede{margin:0;color:var(--mute);max-width:58ch}
+.lede b{color:var(--ink);font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.search{flex:1 1 260px;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:999px;padding:12px 18px;min-height:46px}
+.search:focus{outline:none;border-color:var(--ink);background:var(--bg)}
+.nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+.nav a:hover{border-color:var(--ink)}
+section{padding:44px 0 8px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+h2{font-family:"Google Sans","Google Sans Text",sans-serif;font-size:22px;font-weight:500;margin:0}
+.count{font-size:13px;color:var(--mute);white-space:nowrap}
+.sub{margin:0 0 14px;color:var(--mute);font-size:15px}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+.date{font-weight:700;font-size:15px;white-space:nowrap;padding-top:1px}
+.date small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.t{font-weight:500;font-size:17px}
+.tag{display:inline-block;font-size:12px;font-weight:500;line-height:1;border:1px solid var(--ink);border-radius:999px;padding:4px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.tag.on{background:var(--ink);color:var(--bg)}
+.m{font-size:14px;color:var(--mute);margin-top:3px}
+.vs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vs span{font-size:12px;background:var(--soft);border-radius:6px;padding:3px 8px}
+.links{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.go{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;border-bottom:1.5px solid var(--ink);padding:2px 0}
+.go.alt{font-weight:400;font-size:14px;color:var(--mute);border-bottom-color:var(--line)}
+.go:hover{opacity:.6}
+.go:focus-visible,.nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.empty{display:none;color:var(--mute);padding:24px 0}
+footer{padding:48px 0 64px;color:var(--mute);font-size:13px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.links{flex-direction:row;align-items:center;gap:16px;margin-top:6px}.date small{display:inline;margin-left:6px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>OPL prototype links</h1>
+<p class="lede"><b>16 live prototypes</b> from your OPL Slack, mail and GitHub, by module, newest first. Last update 11 Dec.</p>
+<div class="tools"><input class="search" id="q" type="search" placeholder="Search a module, screen or date" aria-label="Search prototypes"></div>
+</header>
+<nav class="nav" aria-label="Modules"><div class="wrap">
+<a href="#discovery">Discovery Hub</a><a href="#dashboard">Dashboard</a><a href="#finance">Finance Hub</a><a href="#kit">OPL kit</a><a href="#loans">Loans and subsidies</a><a href="#msme">MSME Hub UI</a><a href="#planning">Planning</a>
+</div></nav>
+
+<main class="wrap" id="list">
+
+<section id="discovery">
+<div class="hd"><h2>Discovery Hub</h2><span class="count">2 links</span></div>
+<p class="sub">Go-live flow, Discover Businesses, My Network, My Business and messages.</p>
+<div class="row">
+<div class="date">11 Dec<small>v2</small></div>
+<div><div class="t">Go-live and repeat user flows <span class="tag on">Latest</span></div>
+<div class="m">Quotation flow added to Messages on 11 Dec. Sent to OPL on 4 Dec and again on 10 Dec, connected end to end. Same link each time.</div></div>
+<div class="links"><a class="go" href="https://shreyatembe-parallel.github.io/opl-go-live-prototype/">Open</a><a class="go alt" href="https://shreyatembe-parallel.github.io/opl-go-live-prototype/?screen=messages">Messages</a></div>
+</div>
+<div class="row">
+<div class="date">12 Nov<small>v1</small></div>
+<div><div class="t">Discovery Hub prototype</div>
+<div class="m">The first version. Sent to OPL by Vaishnav the same day.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/discovery-hub-prototype/">Open</a></div>
+</div>
+</section>
+
+<section id="dashboard">
+<div class="hd"><h2>Dashboard (mobile)</h2><span class="count">2 links</span></div>
+<p class="sub">BMR introduction, first rank reveal, rank states and homepage.</p>
+<div class="row">
+<div class="date">11 Dec<small>v2</small></div>
+<div><div class="t">BMR intro <span class="tag on">Latest</span></div>
+<div class="m">Walks through the BMR score, the factors behind it and the dashboard.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-bmr-intro/">Open</a></div>
+</div>
+<div class="row">
+<div class="date">4 Dec<small>v1</small></div>
+<div><div class="t">Discover your BMR</div>
+<div class="m">Sent to OPL on 4 Dec with the progress review notes.</div></div>
+<div class="links"><a class="go" href="https://shreyatembe-parallel.github.io/opl-bmr-home-prototype/">Open</a></div>
+</div>
+</section>
+
+<section id="finance">
+<div class="hd"><h2>Finance Hub</h2><span class="count">4 links</span></div>
+<p class="sub">Loans, subsidies and visual identity for the finance side.</p>
+<div class="row">
+<div class="date">11 Dec<small>WIP</small></div>
+<div><div class="t">Loan applications <span class="tag on">Latest</span></div>
+<div class="m">Offer comparison through to disbursal. Built on the OPL kit.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-kit/screens/loan-application/">Open</a></div>
+</div>
+<div class="row">
+<div class="date">28 Nov<small>v3</small></div>
+<div><div class="t">Visual identity explorations</div>
+<div class="m">All approaches in one place: merged 1 and 3, Vanilla, Sky and Fresh Mint. Shared with Robin on 28 Nov and OPL on 30 Nov. Switch with the menu.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-finance-hub-prototype/explorations/">Open</a></div>
+</div>
+<div class="row">
+<div class="date">27 Nov<small>v2</small></div>
+<div><div class="t">Responsive new approaches <span class="tag">WIP</span></div>
+<div class="m">The newer approaches, posted as work in progress.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-finance-hub-prototype/responsive/">Open</a></div>
+</div>
+<div class="row">
+<div class="date">23 Nov<small>v1</small></div>
+<div><div class="t">Finance Hub prototype</div>
+<div class="m">First build, illustrations added 23 Nov. You marked it "Old" on 27 Nov, and shared its subsidy list screen on 9 Dec.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-finance-hub-prototype/">Open</a><a class="go alt" href="https://paralleldigitalinc.github.io/opl-finance-hub-prototype/#screen=subsidy-list">Subsidy list</a></div>
+</div>
+</section>
+
+<section id="kit">
+<div class="hd"><h2>OPL kit</h2><span class="count">1 link</span></div>
+<p class="sub">Design system library, being shaped into a skill.</p>
+<div class="row">
+<div class="date">8 Dec<small>WIP</small></div>
+<div><div class="t">OPL kit library <span class="tag on">Latest</span></div>
+<div class="m">Components and styles behind the newer screens.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-kit/library.html">Open</a></div>
+</div>
+</section>
+
+<section id="loans">
+<div class="hd"><h2>Loans and subsidies</h2><span class="count">5 links</span></div>
+<p class="sub">The earlier loans and subsidies work, before Finance Hub.</p>
+<div class="row">
+<div class="date">12 Nov<small>v5</small></div>
+<div><div class="t">Loans mobile <span class="tag on">Latest</span></div>
+<div class="m">The page calls itself "VD almost final".</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-loans-mobile/#overview">Open</a></div>
+</div>
+<div class="row">
+<div class="date">4 Nov<small>v4</small></div>
+<div><div class="t">Subsidies with loans merged</div>
+<div class="m">Subsidies went live first, then loans were merged in the same day.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-subsidy-prototype/">Subsidies</a><a class="go alt" href="https://paralleldigitalinc.github.io/opl-subsidy-prototype/loans/">Loans</a></div>
+</div>
+<div class="row">
+<div class="date">28 Oct<small>v3</small></div>
+<div><div class="t">Loans UX flow</div>
+<div class="m">Sent to OPL by Vaishnav on 28 Oct and again on 29 Oct with a video.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-loans-prototype/">Open</a></div>
+</div>
+<div class="row">
+<div class="date">14 Oct<small>v2</small></div>
+<div><div class="t">Loans approaches</div>
+<div class="m">Layout A one page and Layout C hub with EMI first, with offer and task display options.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-loans-module-v2/">Open</a></div>
+</div>
+<div class="row">
+<div class="date">13 Oct<small>v1</small></div>
+<div><div class="t">Loans explorations</div>
+<div class="m">Six iterations in one page.</div>
+<div class="vs"><span>v1 First cut</span><span>v2 Less text</span><span>v3 Clear borrowing</span><span>v4 Naveen's questions</span><span>v5 Compact and calm</span><span>v6 OPL mechanics + Mitra</span></div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-loans-explorations/#v6">Open</a></div>
+</div>
+</section>
+
+<section id="msme">
+<div class="hd"><h2>MSME Hub UI direction</h2><span class="count">1 link</span></div>
+<p class="sub">Approach A for the dashboard look, with the language switcher.</p>
+<div class="row">
+<div class="date">28 Oct<small>v1</small></div>
+<div><div class="t">MSME Hub dashboard</div>
+<div class="m">Sent to OPL on 28 Oct. You shared its loans page again on 3 Nov as an interaction reference.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/msme-hub-prototype/">Open</a><a class="go alt" href="https://paralleldigitalinc.github.io/msme-hub-prototype/loans.html">Loans page</a></div>
+</div>
+</section>
+
+<section id="planning">
+<div class="hd"><h2>Planning</h2><span class="count">1 link</span></div>
+<p class="sub">Early structure work.</p>
+<div class="row">
+<div class="date">1 Oct</div>
+<div><div class="t">Module split</div>
+<div class="m">Which modules suit a CA on desktop and an owner on mobile.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-module-split/">Open</a></div>
+</div>
+</section>
+
+<p class="empty" id="none">Nothing matches that search.</p>
+</main>
+<footer class="wrap">Versions follow the order each link was shared. Only the Discovery Hub page labels itself v2.</footer>
+
+<script>
+{
+const q=document.getElementById('q'),none=document.getElementById('none');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();let shown=0;
+  document.querySelectorAll('section').forEach(sec=>{
+    const head=sec.querySelector('.hd').textContent.toLowerCase();let n=0;
+    sec.querySelectorAll('.row').forEach(r=>{const ok=!v||head.includes(v)||r.textContent.toLowerCase().includes(v);r.style.display=ok?'':'none';if(ok)n++});
+    sec.style.display=n?'':'none';shown+=n;
+  });
+  none.style.display=shown?'none':'block';
+});
+}
+</script>
+</body>
+</html>
