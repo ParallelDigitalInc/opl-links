@@ -50,18 +50,18 @@ h2{font-family:"Google Sans","Google Sans Text",sans-serif;font-size:22px;font-w
 .go:focus-visible,.nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .empty{display:none;color:var(--mute);padding:24px 0}
 footer{padding:48px 0 64px;color:var(--mute);font-size:13px}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.links{flex-direction:row;align-items:center;gap:16px;margin-top:6px}.date small{display:inline;margin-left:6px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.links{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:6px}.date small{display:inline;margin-left:6px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
 <header class="wrap">
 <h1>OPL prototype links</h1>
-<p class="lede"><b>18 live prototypes</b> from your OPL Slack, mail and GitHub, by module, newest first. Last update 15 Dec.</p>
+<p class="lede"><b>21 live prototypes</b> from your OPL Slack, mail and GitHub, by module, newest first. Last update 15 Dec.</p>
 <div class="tools"><input class="search" id="q" type="search" placeholder="Search a module, screen or date" aria-label="Search prototypes"></div>
 </header>
 <nav class="nav" aria-label="Modules"><div class="wrap">
-<a href="#landing">Landing page</a><a href="#discovery">Discovery Hub</a><a href="#dashboard">Dashboard</a><a href="#finance">Finance Hub</a><a href="#kit">OPL kit</a><a href="#loans">Loans and subsidies</a><a href="#msme">MSME Hub UI</a><a href="#planning">Planning</a>
+<a href="#landing">Landing page</a><a href="#discovery">Discovery Hub</a><a href="#dashboard">Dashboard</a><a href="#finance">Finance Hub</a><a href="#mitra">AI Mitra</a><a href="#onboarding">Onboarding</a><a href="#kit">OPL kit</a><a href="#loans">Loans and subsidies</a><a href="#msme">MSME Hub UI</a><a href="#planning">Planning</a>
 </div></nav>
 
 <main class="wrap" id="list">
@@ -78,13 +78,19 @@ footer{padding:48px 0 64px;color:var(--mute);font-size:13px}
 </section>
 
 <section id="discovery">
-<div class="hd"><h2>Discovery Hub</h2><span class="count">2 links</span></div>
+<div class="hd"><h2>Discovery Hub</h2><span class="count">3 links</span></div>
 <p class="sub">Go-live flow, Discover Businesses, My Network, My Business and messages.</p>
 <div class="row">
-<div class="date">11 Dec<small>v2</small></div>
+<div class="date">15 Dec<small>v2</small></div>
 <div><div class="t">Go-live and repeat user flows <span class="tag on">Latest</span></div>
-<div class="m">Quotation flow added to Messages on 11 Dec. Sent to OPL on 4 Dec and again on 10 Dec, connected end to end. Same link each time.</div></div>
+<div class="m">Updated 15 Dec: business details, and Products and Services back in the step 3 review. Quotation flow and voice notes added to Messages on 11 Dec. Sent to OPL on 4 Dec and 10 Dec. Same link each time.</div></div>
 <div class="links"><a class="go" href="https://shreyatembe-parallel.github.io/opl-go-live-prototype/">Open</a><a class="go alt" href="https://shreyatembe-parallel.github.io/opl-go-live-prototype/?screen=messages">Messages</a></div>
+</div>
+<div class="row">
+<div class="date">15 Dec<small>mobile</small></div>
+<div><div class="t">Discovery Hub mobile <span class="tag">WIP</span></div>
+<div class="m">Mallika’s mobile prototype of the Discovery Hub. Opens for the Parallel team only.</div></div>
+<div class="links"><a class="go" href="https://claude.ai/artifact/Ao3fo3UnP8znACHu9adHF1">Open</a></div>
 </div>
 <div class="row">
 <div class="date">12 Nov<small>v1</small></div>
@@ -121,10 +127,10 @@ footer{padding:48px 0 64px;color:var(--mute);font-size:13px}
 <div class="hd"><h2>Finance Hub</h2><span class="count">4 links</span></div>
 <p class="sub">Loans, subsidies and visual identity for the finance side.</p>
 <div class="row">
-<div class="date">11 Dec<small>WIP</small></div>
-<div><div class="t">Loan applications <span class="tag on">Latest</span></div>
-<div class="m">Offer comparison through to disbursal. Built on the OPL kit.</div></div>
-<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-kit/screens/loan-application/">Open</a></div>
+<div class="date">15 Dec<small>WIP</small></div>
+<div><div class="t">Finance Hub: loans and subsidies <span class="tag on">Latest</span></div>
+<div class="m">Home, loan offers through to disbursal, My loans and subsidies, on mobile and desktop. Sent to OPL on 14 Dec; My loans reworked on 15 Dec. Same link as Loan applications from 11 Dec. Built on the OPL kit.</div></div>
+<div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-kit/screens/loan-application/#home">Open</a><a class="go alt" href="https://paralleldigitalinc.github.io/opl-kit/screens/loan-application/?view=desktop#home">Desktop</a><a class="go alt" href="https://paralleldigitalinc.github.io/opl-kit/screens/loan-application/#mine">My loans</a><a class="go alt" href="https://paralleldigitalinc.github.io/opl-kit/screens/loan-application/#subsidies">Subsidies</a></div>
 </div>
 <div class="row">
 <div class="date">28 Nov<small>v3</small></div>
@@ -143,6 +149,28 @@ footer{padding:48px 0 64px;color:var(--mute);font-size:13px}
 <div><div class="t">Finance Hub prototype</div>
 <div class="m">First build, illustrations added 23 Nov. You marked it "Old" on 27 Nov, and shared its subsidy list screen on 9 Dec.</div></div>
 <div class="links"><a class="go" href="https://paralleldigitalinc.github.io/opl-finance-hub-prototype/">Open</a><a class="go alt" href="https://paralleldigitalinc.github.io/opl-finance-hub-prototype/#screen=subsidy-list">Subsidy list</a></div>
+</div>
+</section>
+
+<section id="mitra">
+<div class="hd"><h2>AI Mitra</h2><span class="count">1 link</span></div>
+<p class="sub">The assistant: how it opens, answers and hands back to the product.</p>
+<div class="row">
+<div class="date">15 Dec<small>WIP</small></div>
+<div><div class="t">AI Mitra journey <span class="tag on">Latest</span></div>
+<div class="m">Tarun’s end-to-end prototype, shared 15 Dec. The earlier approaches from 14 Dec are on the same site.</div></div>
+<div class="links"><a class="go" href="https://opl-ai-mitra-motion.vercel.app/final">Open</a><a class="go alt" href="https://opl-ai-mitra-motion.vercel.app/">Approaches</a></div>
+</div>
+</section>
+
+<section id="onboarding">
+<div class="hd"><h2>Onboarding (mobile)</h2><span class="count">1 link</span></div>
+<p class="sub">The mobile onboarding flow.</p>
+<div class="row">
+<div class="date">15 Dec<small>round 4</small></div>
+<div><div class="t">Mobile onboarding <span class="tag on">Latest</span></div>
+<div class="m">The round 4 prototype, first built in November. Shared with the team again on 15 Dec.</div></div>
+<div class="links"><a class="go" href="https://opl-onboarding-round4.vercel.app/#o">Open</a></div>
 </div>
 </section>
 
